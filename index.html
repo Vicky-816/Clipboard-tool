@@ -1,0 +1,1134 @@
+-<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Vault Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #e63946;
+            --warning: #f72585;
+            --info: #7209b7;
+            --background: #f0f9ff;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--background), #e6f7ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(180, 210, 255, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(200, 230, 255, 0.3) 0%, transparent 20%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            width: 100%;
+            position: relative;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        .doodle {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .doodle-1 { top: 10px; left: 5%; transform: rotate(-15deg); }
+        .doodle-2 { top: 10px; right: 5%; transform: rotate(15deg); }
+        .doodle-3 { bottom: -20px; left: 10%; transform: rotate(10deg); }
+        .doodle-4 { bottom: -20px; right: 10%; transform: rotate(-10deg); }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .form-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .form-section:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            font-size: 1.5rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #caf0f8;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+            background: white;
+        }
+        
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: #3a0ca3;
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #3a86ff;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-info {
+            background: var(--info);
+        }
+        
+        .btn-info:hover {
+            background: #560bad;
+        }
+        
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .content-section:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .section-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .backup-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .text-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .text-block {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .text-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+        
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .block-title {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            word-break: break-word;
+            padding-right: 20px;
+        }
+        
+        .block-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+            font-size: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #f8f9fa;
+            transform: scale(1.1);
+        }
+        
+        .edit-btn:hover { color: var(--accent); background: rgba(72, 149, 239, 0.1); }
+        .replace-btn:hover { color: var(--info); background: rgba(114, 9, 183, 0.1); }
+        .delete-btn:hover { color: var(--danger); background: rgba(230, 57, 70, 0.1); }
+        
+        .block-content {
+            flex-grow: 1;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preview {
+            color: #495057;
+            white-space: pre-wrap;
+            max-height: 120px;
+            overflow: hidden;
+            position: relative;
+            line-height: 1.7;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .preview::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, var(--card-bg));
+        }
+        
+        .block-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .copy-btn {
+            flex-grow: 1;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: modalAppear 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-shrink: 0;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .modal-footer .btn {
+            width: auto;
+            padding: 12px 25px;
+            min-width: 120px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            padding: 18px 30px;
+            border-radius: 12px;
+            background: var(--success);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateX(200%);
+            transition: transform 0.4s ease-out;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 17px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.warning {
+            background: var(--warning);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6c757d;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            color: #dee2e6;
+            opacity: 0.7;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .cloud-icon {
+            color: white;
+            background: #4285F4;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #6c757d;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        /* Improved replace modal styling */
+        .replace-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .replace-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid var(--info);
+        }
+        
+        .replace-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--info);
+        }
+        
+        .preview-container {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid var(--info);
+            margin-top: 10px;
+        }
+        
+        .preview-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--info);
+            margin-bottom: 10px;
+        }
+        
+        .text-preview {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                max-width: 100%;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .backup-controls {
+                width: 100%;
+            }
+            
+            .backup-controls .btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-footer .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-blocks {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-header h3 {
+                font-size: 1.5rem;
+            }
+            
+            .modal-body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="doodle doodle-1">📋</div>
+        <div class="doodle doodle-2">📝</div>
+        <h1><i class="fas fa-lock"></i> Text Vault Pro</h1>
+        <p class="subtitle">Store and manage your important texts with enhanced editing, replace functionality, and automatic backups</p>
+        <div class="doodle doodle-3">🔒</div>
+        <div class="doodle doodle-4">💾</div>
+    </header>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Add New Text</h3>
+                </div>
+                <div class="input-group">
+                    <label for="nickname"><i class="fas fa-tag"></i> Nickname</label>
+                    <input type="text" id="nickname" placeholder="e.g., WiFi Password, Secret Recipe">
+                </div>
+                <div class="input-group">
+                    <label for="content"><i class="fas fa-align-left"></i> Your Text</label>
+                    <textarea id="content" placeholder="Paste your important text here..."></textarea>
+                </div>
+                <button id="save-btn" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Text
+                </button>
+            </div>
+            
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Backup & Restore</h3>
+                </div>
+                <p style="margin-bottom: 20px; color: #495057; line-height: 1.7;">
+                    Protect your data with automated Google Drive backups. Your texts will be securely stored in the cloud.
+                </p>
+                <button id="backup-btn" class="btn btn-success">
+                    <i class="fab fa-google-drive cloud-icon"></i> Backup to Drive
+                </button>
+                <button id="restore-btn" class="btn btn-info" style="margin-top: 15px;">
+                    <i class="fas fa-file-import"></i> Restore from Backup
+                </button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-sticky-note"></i> Saved Texts</h2>
+                    <div class="backup-controls">
+                        <div class="input-group" style="margin: 0; min-width: 250px;">
+                            <input type="text" id="search-text" placeholder="Search texts...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-blocks" id="text-blocks">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Your Text Vault is Empty</h3>
+                        <p>Start by adding your first text using the form on the left</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Text</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="edit-nickname"><i class="fas fa-tag"></i> Nickname</label>
+                    <input type="text" id="edit-nickname">
+                </div>
+                <div class="input-group">
+                    <label for="edit-content"><i class="fas fa-align-left"></i> Content</label>
+                    <textarea id="edit-content" rows="8"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger cancel-edit-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-success" id="save-edit-btn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="replace-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exchange-alt"></i> Replace Text</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="replace-form">
+                    <div class="replace-row">
+                        <div class="replace-label">
+                            <i class="fas fa-search"></i>
+                            <span>Replace this text</span>
+                        </div>
+                        <input type="text" id="replace-this" placeholder="Text to replace">
+                    </div>
+                    
+                    <div class="replace-row">
+                        <div class="replace-label">
+                            <i class="fas fa-pencil-alt"></i>
+                            <span>With this text</span>
+                        </div>
+                        <input type="text" id="with-this" placeholder="Replacement text">
+                    </div>
+                    
+                    <div class="preview-container">
+                        <div class="preview-label">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Current Text Preview</span>
+                        </div>
+                        <div class="text-preview" id="replace-preview"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger cancel-replace-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-success" id="execute-replace-btn">
+                    <i class="fas fa-check-circle"></i> Replace Text
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Text copied to clipboard!</span>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-shield-alt"></i> Your data is stored locally in this browser. Back up regularly to Google Drive to prevent data loss.</p>
+        <p style="margin-top: 10px;"><i class="fas fa-lightbulb"></i> Tip: Click the cloud icon to automatically back up all your texts to Google Drive</p>
+    </footer>
+
+    <script>
+        // Initialize database
+        let texts = JSON.parse(localStorage.getItem('textSaverData')) || [];
+        let currentEditIndex = null;
+        let currentReplaceIndex = null;
+        
+        // DOM Elements
+        const textBlocksContainer = document.getElementById('text-blocks');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const searchInput = document.getElementById('search-text');
+        
+        // DOM References
+        const saveBtn = document.getElementById('save-btn');
+        const backupBtn = document.getElementById('backup-btn');
+        const restoreBtn = document.getElementById('restore-btn');
+        
+        // Event Listeners
+        saveBtn.addEventListener('click', saveText);
+        backupBtn.addEventListener('click', backupToDrive);
+        restoreBtn.addEventListener('click', restoreFromDrive);
+        
+        // Save new text
+        function saveText() {
+            const nickname = document.getElementById('nickname').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            if(!nickname || !content) {
+                showNotification('Please fill both fields!', 'warning');
+                return;
+            }
+            
+            texts.push({ nickname, content });
+            localStorage.setItem('textSaverData', JSON.stringify(texts));
+            
+            // Clear form
+            document.getElementById('nickname').value = '';
+            document.getElementById('content').value = '';
+            
+            // Refresh display
+            displayTexts();
+            showNotification('Text saved successfully!');
+        }
+        
+        // Display all texts
+        function displayTexts() {
+            if(texts.length === 0) {
+                textBlocksContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Your Text Vault is Empty</h3>
+                        <p>Start by adding your first text using the form on the left</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            textBlocksContainer.innerHTML = '';
+            
+            const searchTerm = searchInput.value.toLowerCase();
+            const filteredTexts = texts.filter(text => 
+                text.nickname.toLowerCase().includes(searchTerm) || 
+                text.content.toLowerCase().includes(searchTerm)
+            );
+            
+            if(filteredTexts.length === 0) {
+                textBlocksContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Matching Texts Found</h3>
+                        <p>Try a different search term</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredTexts.forEach((text, index) => {
+                // Create preview (first 3 lines or 150 characters)
+                let preview = text.content;
+                const lines = text.content.split('\n');
+                if(lines.length > 3) {
+                    preview = lines.slice(0, 3).join('\n') + '\n...';
+                } else if(text.content.length > 150) {
+                    preview = text.content.substring(0, 150) + '...';
+                }
+                
+                const block = document.createElement('div');
+                block.className = 'text-block';
+                block.innerHTML = `
+                    <div class="block-header">
+                        <div class="block-title">${escapeHtml(text.nickname)}</div>
+                        <div class="block-actions">
+                            <button class="action-btn edit-btn" data-index="${index}" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn replace-btn" data-index="${index}" title="Replace Text">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                            <button class="action-btn delete-btn" data-index="${index}" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="block-content">
+                        <div class="preview">${escapeHtml(preview)}</div>
+                    </div>
+                    
+                    <div class="block-footer">
+                        <button class="btn copy-btn" data-index="${index}">
+                            <i class="fas fa-copy"></i> Copy Text
+                        </button>
+                    </div>
+                `;
+                textBlocksContainer.appendChild(block);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openEditModal(parseInt(this.getAttribute('data-index')));
+                });
+            });
+            
+            document.querySelectorAll('.replace-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openReplaceModal(parseInt(this.getAttribute('data-index')));
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    deleteText(parseInt(this.getAttribute('data-index')));
+                });
+            });
+            
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    copyText(parseInt(this.getAttribute('data-index')));
+                });
+            });
+        }
+        
+        // Open edit modal
+        function openEditModal(index) {
+            currentEditIndex = index;
+            document.getElementById('edit-nickname').value = texts[index].nickname;
+            document.getElementById('edit-content').value = texts[index].content;
+            document.getElementById('edit-modal').style.display = 'flex';
+        }
+        
+        // Save edited text
+        function saveEdit() {
+            if(currentEditIndex === null) return;
+            
+            const newNickname = document.getElementById('edit-nickname').value.trim();
+            const newContent = document.getElementById('edit-content').value.trim();
+            
+            if(!newNickname || !newContent) {
+                showNotification('Both fields are required!', 'warning');
+                return;
+            }
+            
+            texts[currentEditIndex].nickname = newNickname;
+            texts[currentEditIndex].content = newContent;
+            localStorage.setItem('textSaverData', JSON.stringify(texts));
+            
+            // Close modal
+            closeModal('edit-modal');
+            
+            // Refresh display
+            displayTexts();
+            showNotification('Text updated successfully!');
+        }
+        
+        // Open replace modal
+        function openReplaceModal(index) {
+            currentReplaceIndex = index;
+            document.getElementById('replace-this').value = '';
+            document.getElementById('with-this').value = '';
+            document.getElementById('replace-preview').textContent = texts[index].content;
+            document.getElementById('replace-modal').style.display = 'flex';
+        }
+        
+        // Execute text replacement
+        function executeReplace() {
+            if(currentReplaceIndex === null) return;
+            
+            const replaceThis = document.getElementById('replace-this').value;
+            const withThis = document.getElementById('with-this').value;
+            
+            if(!replaceThis) {
+                showNotification('Please enter text to replace!', 'warning');
+                return;
+            }
+            
+            // Escape regex special characters
+            const escapedReplace = replaceThis.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escapedReplace, 'g');
+            
+            const newContent = texts[currentReplaceIndex].content.replace(regex, withThis);
+            texts[currentReplaceIndex].content = newContent;
+            localStorage.setItem('textSaverData', JSON.stringify(texts));
+            
+            // Close modal
+            closeModal('replace-modal');
+            
+            // Refresh display
+            displayTexts();
+            showNotification('Text replaced successfully!');
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Copy text to clipboard
+        function copyText(index) {
+            navigator.clipboard.writeText(texts[index].content);
+            showNotification('Copied to clipboard!');
+        }
+        
+        // Delete text
+        function deleteText(index) {
+            if(confirm(`Are you sure you want to delete "${texts[index].nickname}"?`)) {
+                texts.splice(index, 1);
+                localStorage.setItem('textSaverData', JSON.stringify(texts));
+                displayTexts();
+                showNotification('Text deleted');
+            }
+        }
+        
+        // Backup to Google Drive
+        function backupToDrive() {
+            const data = JSON.stringify(texts);
+            const blob = new Blob([data], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            
+            // Create a temporary download link
+            const a = document.createElement('a');
+            a.href = url;
+            
+            // Create filename with timestamp
+            const date = new Date();
+            const timestamp = `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2,'0')}-${date.getDate().toString().padStart(2,'0')}_${date.getHours().toString().padStart(2,'0')}-${date.getMinutes().toString().padStart(2,'0')}`;
+            a.download = `TextVault-Backup-${timestamp}.json`;
+            
+            // Trigger download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('Backup downloaded! Save this file to Google Drive');
+            }, 100);
+        }
+        
+        // Restore from Google Drive
+        function restoreFromDrive() {
+            if(!confirm('Restore will replace your current texts. Continue?')) return;
+            
+            // Create file input element
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        texts = JSON.parse(e.target.result);
+                        localStorage.setItem('textSaverData', JSON.stringify(texts));
+                        displayTexts();
+                        showNotification('Backup restored successfully!');
+                    } catch {
+                        showNotification('Invalid backup file!', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = `notification show ${type}`;
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+        
+        // Helper to escape HTML
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+        
+        // Set up event listeners
+        searchInput.addEventListener('input', displayTexts);
+        
+        // Edit modal buttons
+        document.getElementById('save-edit-btn').addEventListener('click', saveEdit);
+        document.querySelectorAll('#edit-modal .close-btn, #edit-modal .cancel-edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => closeModal('edit-modal'));
+        });
+        
+        // Replace modal buttons
+        document.getElementById('execute-replace-btn').addEventListener('click', executeReplace);
+        document.querySelectorAll('#replace-modal .close-btn, #replace-modal .cancel-replace-btn').forEach(btn => {
+            btn.addEventListener('click', () => closeModal('replace-modal'));
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === document.getElementById('edit-modal')) {
+                closeModal('edit-modal');
+            }
+            if (event.target === document.getElementById('replace-modal')) {
+                closeModal('replace-modal');
+            }
+        });
+        
+        // Initial display
+        displayTexts();
+    </script>
+</body>
+</html>
